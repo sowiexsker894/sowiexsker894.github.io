@@ -1,5 +1,5 @@
 // =====================================================
-//  Datos de proyectos — edita aquí para agregar o cambiar
+//  Project data: edit here to add or change projects
 // =====================================================
 const GH = "https://github.com/sowiexsker894/";
 
@@ -16,7 +16,7 @@ const featured = [
     repo: GH + "Glosscanner_admin",
     repoLabel: { es: "Repo del admin", en: "Admin repo" },
     image: "./glosscannerdev.png?v=20261119",
-    gradient: "linear-gradient(135deg, #ff5ca8, #ff9a5c)",
+    gradient: "linear-gradient(135deg, #e23a55, #7a0f26)",
   },
   {
     name: "Nicostanza",
@@ -29,7 +29,7 @@ const featured = [
     live: "https://nico-stanza.com",
     repo: null,
     image: "./nicostanzadev.png?v=20261119",
-    gradient: "linear-gradient(135deg, #7c5cff, #5cc8ff)",
+    gradient: "linear-gradient(135deg, #2a1d20, #9e1b36)",
   },
   {
     name: "SaludLink",
@@ -42,7 +42,7 @@ const featured = [
     live: "https://saludlink-frontend.vercel.app",
     repo: GH + "saludlink-front-ofi",
     image: "./saludlinkdev.png?v=20261119",
-    gradient: "linear-gradient(135deg, #22c39a, #3b82f6)",
+    gradient: "linear-gradient(135deg, #b8142f, #1b1516)",
   },
   {
     name: "Quantum Rush",
@@ -55,7 +55,7 @@ const featured = [
     live: "https://quantum-rush-ten.vercel.app",
     repo: GH + "Quantum-Rush",
     image: "./quantumdev.png?v=20261119",
-    gradient: "linear-gradient(135deg, #1e1b4b, #7c5cff)",
+    gradient: "linear-gradient(135deg, #0e0b0c, #e23a55)",
   },
 ];
 
@@ -85,7 +85,7 @@ const others = [
     repo: GH + "deep-learning-chest-xray-classification",
   },
   {
-    name: "Outfits desde el conectoma",
+    name: "Outfits from the connectome",
     cat: "ai",
     desc: {
       es: "Transfer learning desde el conectoma del Giant Fiber System para predecir compatibilidad de outfits.",
@@ -95,13 +95,13 @@ const others = [
     repo: GH + "Predicci-n-de-compatibilidad-de-outfits-desde-el-conectoma-del-Giant-Fiber-System",
   },
   {
-    name: "K-Means concurrente en Go",
+    name: "Concurrent K-Means in Go",
     cat: "data",
     desc: {
       es: "Zonificación de riesgo de accidentes de tránsito con K-Means paralelo en Go.",
       en: "Traffic-accident risk zoning with parallel K-Means in Go.",
     },
-    tags: ["Go", "Concurrencia"],
+    tags: ["Go", "Concurrency"],
     repo: GH + "Zonificaci-n-y-riesgos-de-accidentes-de-transito-Kmeans-",
   },
 ];
@@ -113,43 +113,15 @@ const categories = [
   { id: "data", es: "Datos", en: "Data" },
 ];
 
-// =====================================================
-//  Traducciones de textos fijos
-// =====================================================
-const i18n = {
-  en: {
-    skip: "Skip to content",
-    "nav.projects": "Projects", "nav.stack": "Stack", "nav.about": "About", "nav.contact": "Contact",
-    "hero.eyebrow": "Hi, I'm",
-    "hero.subtitle": "Computer Science student at UPC. I build real web products with TypeScript, React, Next.js and Angular — and add data and AI when they make the difference.",
-    "hero.cta": "View projects",
-    "hero.stat1": "products in production", "hero.stat2": "repositories", "hero.stat3": "English",
-    "projects.title": "Featured projects", "projects.more": "More projects",
-    "stack.front": "Frontend", "stack.back": "Backend & data", "stack.tools": "Tools",
-    "about.title": "About me",
-    "about.p1": "I study Computer Science at UPC (Lima) and did an exchange semester at SRH University Heidelberg, Germany. I'm the founder of Glosscanner, a beauty services and products metasearch engine that is already live.",
-    "about.p2": "I like taking a product from idea to deploy: designing the interface, connecting it to APIs and polishing the details that make a site feel fast and clear. My background in data analysis and machine learning helps me build data-driven interfaces.",
-    "about.f1": "Computer Science · UPC", "about.f2": "Exchange · SRH Heidelberg", "about.f3": "Founder of Glosscanner",
-    "about.f4": "Native Spanish · C1 English", "about.f5": "Bilingual writer at Nicostanza",
-    "contact.title": "Let's talk",
-    "contact.text": "I'm looking for my next role as a Frontend Developer. If you have an opening or a project, reach out.",
-    "contact.copy": "Copy email",
-    footer: "Handmade with HTML, CSS and JavaScript",
-  },
-  es: {}, // se llena automáticamente con el texto original del HTML
-};
-
 const ui = {
-  es: { live: "Ver en vivo", code: "Código", private: "Código privado", copied: "¡Email copiado!", lang: "EN" },
-  en: { live: "Live site", code: "Code", private: "Private code", copied: "Email copied!", lang: "ES" },
+  en: { live: "Live site", code: "Code", private: "Private code", copied: "Email copied!" },
 };
 
 // =====================================================
 //  Render
 // =====================================================
-let lang = "es";
+const lang = "en"; // the site is English-only
 let currentFilter = "all";
-try { lang = localStorage.getItem("lang") || "es"; } catch (e) {}
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -166,7 +138,7 @@ function renderFeatured() {
   $("#featuredGrid").innerHTML = featured
     .map((p) => {
       const preview = p.image
-        ? `<img src="${esc(p.image)}" alt="Captura de ${esc(p.name)}" loading="lazy" />`
+        ? `<img src="${esc(p.image)}" alt="Screenshot of ${esc(p.name)}" loading="lazy" />`
         : `<span class="fcard__initial" aria-hidden="true">${esc(p.name.slice(0, 2))}</span>`;
       const repo = p.repo
         ? `<a class="link-pill" href="${esc(p.repo)}" target="_blank" rel="noopener">${ghIcon} ${esc(p.repoLabel ? p.repoLabel[lang] : t.code)}</a>`
@@ -216,19 +188,7 @@ function renderOthers() {
     .join("");
 }
 
-function applyStaticTranslations() {
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.dataset.i18n;
-    if (!(key in i18n.es)) i18n.es[key] = el.textContent.trim(); // guarda el original en español
-    el.textContent = i18n[lang][key] ?? i18n.es[key];
-  });
-  document.documentElement.lang = lang;
-  $("#langToggle").textContent = ui[lang].lang;
-  $("#langToggle").setAttribute("aria-label", lang === "es" ? "Switch to English" : "Cambiar a español");
-}
-
 function renderAll() {
-  applyStaticTranslations();
   renderFeatured();
   renderFilters();
   renderOthers();
@@ -244,12 +204,6 @@ $("#filters").addEventListener("click", (e) => {
   currentFilter = btn.dataset.filter;
   renderFilters();
   renderOthers();
-});
-
-$("#langToggle").addEventListener("click", () => {
-  lang = lang === "es" ? "en" : "es";
-  try { localStorage.setItem("lang", lang); } catch (e) {}
-  renderAll();
 });
 
 $("#themeToggle").addEventListener("click", () => {
