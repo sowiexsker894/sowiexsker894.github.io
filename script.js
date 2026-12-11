@@ -224,10 +224,10 @@ function toast(msg) {
 
 $("#copyEmail").addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText("sihuinchamireya@gmail.com");
+    await navigator.clipboard.writeText("nicole.sihu@gmail.com");
     toast(ui[lang].copied);
   } catch (e) {
-    window.location.href = "mailto:sihuinchamireya@gmail.com";
+    window.location.href = "mailto:nicole.sihu@gmail.com";
   }
 });
 
